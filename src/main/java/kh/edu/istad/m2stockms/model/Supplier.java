@@ -1,0 +1,37 @@
+package kh.edu.istad.m2stockms.model;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.Instant;
+import java.util.List;
+import java.util.UUID;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity
+@Table(name = "suppliers")
+public class Supplier {
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID uuid;
+    @Column(nullable = false, unique = true, length = 75)
+    private String name;
+    @Column(nullable = false, unique = true, length = 15)
+    private String phoneNumber;
+    @Column(nullable = false, unique = true, length = 45)
+    private String email;
+    @Column(length = 150)
+    private String address;
+    @Column(nullable = false)
+    private Instant createdAt;
+    private Instant updatedAt;
+
+    @OneToMany(mappedBy = "supplier")
+    private List<Product> products;
+
+}

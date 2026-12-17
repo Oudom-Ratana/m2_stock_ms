@@ -2,16 +2,16 @@ spring:
   application:
     name: restapi
   datasource:
-    url: jdbc:postgresql://localhost:5432/m2_db
+    url: jdbc:postgresql://localhost:5432/m2_stockms_db
     username: postgres
     password: 777111$$$
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: create-drop
     show-sql: true
     properties:
       hibernate:
         format_sql: true
 server:
-  port: 168
+  port: 166
